@@ -112,7 +112,7 @@ export default function ProgramDetailClient({
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.16 }}
-              className="text-base sm:text-xl text-slate-300 leading-relaxed max-w-3xl mx-auto mb-10 font-medium"
+              className="text-base sm:text-xl text-slate-300 leading-relaxed max-w-3xl mx-auto mb-10 font-medium whitespace-pre-line"
             >
               {d.hero.subheadline}
             </motion.p>
@@ -158,7 +158,7 @@ export default function ProgramDetailClient({
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-6">
                 {d.problem.headline}
               </h2>
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-medium">
+              <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-medium whitespace-pre-line">
                 {d.problem.intro}
               </p>
             </div>
@@ -176,7 +176,7 @@ export default function ProgramDetailClient({
                     <h3 className="text-lg sm:text-xl font-extrabold text-brand-astronaut mb-2">
                       {point.title}
                     </h3>
-                    <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
+                    <p className="text-slate-600 leading-relaxed text-sm sm:text-base whitespace-pre-line">
                       {point.description}
                     </p>
                   </div>
@@ -196,7 +196,7 @@ export default function ProgramDetailClient({
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-6">
                 {d.solution.headline}
               </h2>
-              <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-medium">
+              <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-medium whitespace-pre-line">
                 {d.solution.intro}
               </p>
             </div>
@@ -219,7 +219,7 @@ export default function ProgramDetailClient({
                       <Icon className="w-6 h-6" />
                     </div>
                     <h4 className="text-xl font-extrabold text-white mb-3">{pillar.title}</h4>
-                    <p className="text-slate-300 leading-relaxed text-sm sm:text-base flex-1">
+                    <p className="text-slate-300 leading-relaxed text-sm sm:text-base flex-1 whitespace-pre-line">
                       {pillar.description}
                     </p>
                   </div>
@@ -240,7 +240,7 @@ export default function ProgramDetailClient({
                 {d.curriculum.headline}
               </h2>
               {d.curriculum.subtitle && (
-                <p className="text-sm sm:text-base text-slate-600 font-medium">
+                <p className="text-sm sm:text-base text-slate-600 font-medium whitespace-pre-line">
                   {d.curriculum.subtitle}
                 </p>
               )}
@@ -264,7 +264,7 @@ export default function ProgramDetailClient({
                     <h3 className="text-xl font-extrabold text-brand-astronaut mb-2">
                       {item.title}
                     </h3>
-                    <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
+                    <p className="text-slate-600 leading-relaxed text-sm sm:text-base whitespace-pre-line">
                       {item.description}
                     </p>
                   </div>
@@ -385,7 +385,7 @@ export default function ProgramDetailClient({
                   {d.offer.promoPrice}
                 </p>
                 {d.offer.promoNote && (
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mt-3 mb-8">
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mt-3 mb-8 whitespace-pre-line">
                     {d.offer.promoNote}
                   </p>
                 )}
@@ -447,7 +447,7 @@ export default function ProgramDetailClient({
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-6">
                 {d.finalCta.headline}
               </h2>
-              <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed font-medium mb-10">
+              <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed font-medium mb-10 whitespace-pre-line">
                 {d.finalCta.description}
               </p>
 
@@ -502,7 +502,7 @@ function DetailFaqItem({ question, answer }: { question: string; answer: string 
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25 }}
           >
-            <div className="px-6 pb-6 text-sm sm:text-base text-slate-600 leading-relaxed font-medium">
+            <div className="px-6 pb-6 text-sm sm:text-base text-slate-600 leading-relaxed font-medium whitespace-pre-line">
               {answer}
             </div>
           </motion.div>

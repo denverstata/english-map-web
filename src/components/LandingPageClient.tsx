@@ -317,7 +317,7 @@ export default function LandingPageClient({ content }: { content: SiteContent })
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 1, delay: 0.1 }}
-              className="text-xl md:text-2xl opacity-70 leading-relaxed font-medium max-w-2xl mx-auto"
+              className="text-xl md:text-2xl opacity-70 leading-relaxed font-medium max-w-2xl mx-auto whitespace-pre-line"
             >
               {content.valueProp.description}
             </motion.p>
@@ -402,7 +402,7 @@ export default function LandingPageClient({ content }: { content: SiteContent })
                       <h3 className="text-3xl sm:text-4xl font-extrabold mb-4 tracking-tight">
                         {program.title}
                       </h3>
-                      <p className="text-base sm:text-lg opacity-85 mb-6 font-medium leading-relaxed">
+                      <p className="text-base sm:text-lg opacity-85 mb-6 font-medium leading-relaxed whitespace-pre-line">
                         {program.shortDescription}
                       </p>
 
@@ -593,7 +593,7 @@ export default function LandingPageClient({ content }: { content: SiteContent })
 
                     {/* Caption & Link Footer */}
                     <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-                      <p className="text-sm text-slate-600 leading-relaxed line-clamp-3 font-medium">
+                      <p className="text-sm text-slate-600 leading-relaxed line-clamp-3 font-medium whitespace-pre-line">
                         {post.caption}
                       </p>
                       <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-brand-astronaut group-hover:text-brand-orange transition-colors">
@@ -649,7 +649,7 @@ export default function LandingPageClient({ content }: { content: SiteContent })
                 <h2 className="text-5xl md:text-6xl lg:text-7xl font-extrabold mb-6 tracking-tight">
                   {content.finalCta.headline}
                 </h2>
-                <p className="text-2xl opacity-70 mb-10 max-w-xl mx-auto font-medium leading-relaxed text-brand-astronaut">
+                <p className="text-2xl opacity-70 mb-10 max-w-xl mx-auto font-medium leading-relaxed text-brand-astronaut whitespace-pre-line">
                   {content.finalCta.description}
                 </p>
 
@@ -747,7 +747,7 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3 }}
           >
-            <div className="px-6 md:px-8 pb-8 pt-2 text-lg md:text-xl opacity-70 font-medium leading-relaxed">
+            <div className="px-6 md:px-8 pb-8 pt-2 text-lg md:text-xl opacity-70 font-medium leading-relaxed whitespace-pre-line">
               {answer}
             </div>
           </motion.div>
@@ -772,7 +772,7 @@ function TestimonialCard({ text, author, role }: { text: string; author: string;
         <Star className="w-5 h-5 fill-current" />
         <Star className="w-5 h-5 fill-current" />
       </div>
-      <p className="text-xl font-medium leading-relaxed opacity-80 mb-8">&quot;{text}&quot;</p>
+      <p className="text-xl font-medium leading-relaxed opacity-80 mb-8 whitespace-pre-line">&quot;{text}&quot;</p>
       <div className="flex items-center gap-4">
         <div className="w-12 h-12 rounded-full bg-brand-orange/20 flex items-center justify-center text-brand-orange font-bold text-xl">
           {author.charAt(0)}
