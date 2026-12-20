@@ -24,8 +24,9 @@ export async function PUT(request: Request) {
     }
     await writeSiteContent(payload);
     return NextResponse.json({ ok: true, content: payload });
-  } catch {
-    return NextResponse.json({ error: "Gagal menyimpan konten." }, { status: 500 });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Gagal menyimpan konten.";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
 

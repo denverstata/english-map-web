@@ -43,9 +43,9 @@ export async function POST(request: Request) {
     const fileName = `ig-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
     const bytes = Buffer.from(await file.arrayBuffer());
 
-    const ghToken = process.env.GITHUB_TOKEN;
-    const ghRepo = process.env.GITHUB_REPO;
-    const ghBranch = process.env.GITHUB_BRANCH || "main";
+    const ghToken = process.env.GITHUB_TOKEN?.trim();
+    const ghRepo = process.env.GITHUB_REPO?.trim();
+    const ghBranch = (process.env.GITHUB_BRANCH || "main").trim();
 
     if (ghToken && ghRepo) {
       const ghPath = `public/uploads/${fileName}`;
@@ -54,6 +54,8 @@ export async function POST(request: Request) {
         headers: {
           Authorization: `Bearer ${ghToken}`,
           Accept: "application/vnd.github+json",
+          "User-Agent": "english-map-cms",
+          "X-GitHub-Api-Version": "2022-11-28",
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
@@ -64,8 +66,9 @@ export async function POST(request: Request) {
       });
 
       if (!putRes.ok) {
+        const errText = await putRes.text().catch(() => "");
         return NextResponse.json(
-          { error: "Gagal menyimpan gambar ke repository GitHub." },
+          { error: `Gagal upload ke GitHub (${putRes.status}): ${errText.slice(0, 120)}` },
           { status: 500 }
         );
       }
@@ -73,6 +76,16 @@ export async function POST(request: Request) {
       return NextResponse.json({
         url: `https://raw.githubusercontent.com/${ghRepo}/${ghBranch}/${ghPath}`,
       });
+    }
+
+    if (process.env.VERCEL) {
+      return NextResponse.json(
+        {
+          error:
+            "GITHUB_TOKEN dan GITHUB_REPO belum diset di Vercel Environment Variables (lalu Redeploy).",
+        },
+        { status: 500 }
+      );
     }
 
     const uploadDir = path.join(process.cwd(), "public", "uploads");

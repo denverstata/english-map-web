@@ -7,10 +7,16 @@ const DATA_DIR = path.join(process.cwd(), "data");
 const CONTENT_FILE = path.join(DATA_DIR, "site-content.json");
 const GITHUB_CONTENT_PATH = "data/site-content.json";
 
+const GITHUB_HEADERS_BASE = {
+  Accept: "application/vnd.github+json",
+  "User-Agent": "english-map-cms",
+  "X-GitHub-Api-Version": "2022-11-28",
+};
+
 function getGitHubConfig() {
-  const token = process.env.GITHUB_TOKEN;
-  const repo = process.env.GITHUB_REPO;
-  const branch = process.env.GITHUB_BRANCH || "main";
+  const token = process.env.GITHUB_TOKEN?.trim();
+  const repo = process.env.GITHUB_REPO?.trim();
+  const branch = (process.env.GITHUB_BRANCH || "main").trim();
   if (!token || !repo) return null;
   return { token, repo, branch };
 }
@@ -58,8 +64,8 @@ export async function readSiteContent(): Promise<SiteContent> {
         )}`,
         {
           headers: {
+            ...GITHUB_HEADERS_BASE,
             Authorization: `Bearer ${gh.token}`,
-            Accept: "application/vnd.github+json",
           },
           cache: "no-store",
         }
@@ -94,8 +100,8 @@ export async function writeSiteContent(content: SiteContent): Promise<void> {
 
     const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(gh.branch)}`, {
       headers: {
+        ...GITHUB_HEADERS_BASE,
         Authorization: `Bearer ${gh.token}`,
-        Accept: "application/vnd.github+json",
       },
       cache: "no-store",
     });
@@ -108,8 +114,8 @@ export async function writeSiteContent(content: SiteContent): Promise<void> {
     const putRes = await fetch(apiUrl, {
       method: "PUT",
       headers: {
+        ...GITHUB_HEADERS_BASE,
         Authorization: `Bearer ${gh.token}`,
-        Accept: "application/vnd.github+json",
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
@@ -121,9 +127,16 @@ export async function writeSiteContent(content: SiteContent): Promise<void> {
     });
 
     if (!putRes.ok) {
-      throw new Error(`GitHub save failed (${putRes.status})`);
+      const errText = await putRes.text().catch(() => "");
+      throw new Error(`GitHub API ${putRes.status}: ${errText.slice(0, 140)}`);
     }
     return;
+  }
+
+  if (process.env.VERCEL) {
+    throw new Error(
+      "GITHUB_TOKEN dan GITHUB_REPO belum diisi di Vercel Environment Variables (lalu Redeploy)."
+    );
   }
 
   await fs.mkdir(DATA_DIR, { recursive: true });
