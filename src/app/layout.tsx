@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "English Map | Navigate Your English, Speak Without Limits",
-  description: "Didesain khusus untuk membantu orang Indonesia berani berbicara bahasa Inggris dengan percaya diri melalui kurikulum yang terstruktur.",
+  title: "English Map | Masterclass & Navigate Your English",
+  description:
+    "Bangun pondasi bahasa Inggris yang kuat dari nol dalam 12 pertemuan live class interaktif + akses penuh LMS bersama English Map.",
 };
 
 export default function RootLayout({
@@ -19,11 +14,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id" className="h-full scroll-smooth">
-      <body
-        className={`${jakarta.variable} antialiased bg-brand-blue-white dark:bg-slate-950 flex flex-col min-h-full`}
-      >
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="antialiased bg-brand-blue-white dark:bg-slate-950 flex flex-col min-h-full">
         {children}
-        
       </body>
     </html>
   );

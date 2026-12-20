@@ -6,7 +6,7 @@
   --color-brand-orange: #F4A460;
   --color-brand-bg: #F8FAFC;
   
-  --font-jakarta: var(--font-jakarta), sans-serif;
+  --font-jakarta: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 :root {
